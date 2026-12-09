@@ -34,7 +34,9 @@ export function CircleCard({
     [firstImageId]
   );
   const thumbUrl = useObjectUrl(firstImage?.thumbBlob);
-  const hasMenu = circle.imageIds.length > 0;
+  const hasImages = circle.imageIds.length > 0;
+  const isWaiting = circle.oshinagakiStatus === 'waiting';
+  const isNoMenu = circle.oshinagakiStatus === 'none';
   const spaceLabel = formatSpaceLabel(circle);
   const directXUrl = circle.snsUrl || circle.sourceUrl;
 
@@ -43,14 +45,14 @@ export function CircleCard({
       onOpenEdit(circle);
       return;
     }
-    if (hasMenu) {
+    if (hasImages) {
       onOpenViewer(circle);
     }
   };
 
-  const isInteractive = !isLocked || hasMenu;
+  const isInteractive = !isLocked || hasImages;
 
-  if (hasMenu) {
+  if (hasImages) {
     return (
       <div
         onClick={handleCardClick}
@@ -62,8 +64,12 @@ export function CircleCard({
             handleCardClick();
           }
         }}
-        className={`group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-xl bg-slate-200 shadow-sm ring-1 transition active:scale-[0.98] ${
-          circle.collected ? 'ring-emerald-500/70' : 'ring-slate-900/10'
+        className={`group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-xl bg-slate-200 shadow-sm transition active:scale-[0.98] ${
+          circle.collected
+            ? 'ring-2 ring-emerald-500/80'
+            : isWaiting
+              ? 'ring-2 ring-amber-400'
+              : 'ring-1 ring-slate-900/10'
         }`}
       >
         {thumbUrl ? (
@@ -88,6 +94,17 @@ export function CircleCard({
             {!isSingleDay && circle.day ? `${circle.day.replace('日目', '日')} ` : ''}
             {spaceLabel}
           </span>
+          {isWaiting && (
+            <span className="flex items-center gap-0.5 rounded-md bg-amber-400/95 px-1.5 py-0.5 text-[10px] font-extrabold text-slate-950 shadow-xs">
+              <Clock className="h-2.5 w-2.5" />
+              お品書き待ち
+            </span>
+          )}
+          {isNoMenu && (
+            <span className="rounded-md bg-slate-700/90 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-xs">
+              出さない
+            </span>
+          )}
           {circle.assigneeType === 'errand' && (
             <span className="flex items-center gap-0.5 rounded-md bg-violet-600/90 px-1.5 py-0.5 text-[10px] font-bold text-white">
               <ShoppingBag className="h-2.5 w-2.5" />
@@ -153,8 +170,7 @@ export function CircleCard({
     );
   }
 
-  // Text card for circles without oshinagaki images (waiting / none)
-  const isWaiting = circle.oshinagakiStatus === 'waiting';
+  // Text card for circles without images (waiting / none)
   return (
     <div
       onClick={isInteractive ? handleCardClick : undefined}

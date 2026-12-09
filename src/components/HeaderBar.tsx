@@ -28,9 +28,7 @@ export function HeaderBar({
   const collectedCount = circles.filter((c) => c.collected).length;
   const totalBudget = circles.reduce((sum, c) => sum + (c.budget || 0), 0);
   const totalSpent = circles.reduce((sum, c) => sum + (c.spent || 0), 0);
-  const waitingCount = circles.filter(
-    (c) => c.imageIds.length === 0 && c.oshinagakiStatus === 'waiting'
-  ).length;
+  const waitingCount = circles.filter((c) => c.oshinagakiStatus === 'waiting').length;
 
   return (
     <header className="sticky top-0 z-30 bg-slate-900 text-white shadow-sm safe-top">

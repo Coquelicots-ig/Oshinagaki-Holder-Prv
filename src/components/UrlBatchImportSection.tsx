@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CheckCircle2, Link2, Loader2, Sparkles } from 'lucide-react';
 import { createId, db } from '../db';
-import type { CircleRecord, OshinagakiImage } from '../types';
+import type { CircleRecord, OshinagakiImage, OshinagakiStatus } from '../types';
 import { compressOshinagakiImage } from '../utils/imageCompress';
 import { formatSpaceLabel } from '../utils/spaceSort';
 import {
@@ -43,6 +43,7 @@ export function UrlBatchImportSection({
   const [fetching, setFetching] = useState(false);
   const [progress, setProgress] = useState('');
   const [rows, setRows] = useState<DraftImportRow[]>([]);
+  const [importStatus, setImportStatus] = useState<OshinagakiStatus>('has_menu');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -130,7 +131,7 @@ export function UrlBatchImportSection({
             if (existing) {
               await db.circles.update(existing.id, {
                 imageIds: [...existing.imageIds, ...newImages.map((img) => img.id)],
-                oshinagakiStatus: 'has_menu',
+                oshinagakiStatus: importStatus,
                 sourceUrl: existing.sourceUrl || row.item.sourceUrl,
                 snsUrl: existing.snsUrl || row.item.snsUrl,
                 updatedAt: now,
@@ -147,7 +148,7 @@ export function UrlBatchImportSection({
               area: row.area.trim(),
               block: row.block.trim(),
               space: row.space.trim(),
-              oshinagakiStatus: 'has_menu',
+              oshinagakiStatus: importStatus,
               priority: 'medium',
               collected: false,
               assigneeType: 'self',
@@ -244,10 +245,34 @@ export function UrlBatchImportSection({
       {/* Preview list */}
       {rows.length > 0 && (
         <div className="space-y-2.5">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs font-bold text-slate-700">
               プレビュー（登録対象: {selectedRows.length} / {rows.length}件）
             </p>
+            <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-0.5">
+              <button
+                type="button"
+                onClick={() => setImportStatus('has_menu')}
+                className={`rounded-md px-2 py-1 text-[11px] font-bold transition ${
+                  importStatus === 'has_menu'
+                    ? 'bg-sky-600 text-white'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                お品書きあり
+              </button>
+              <button
+                type="button"
+                onClick={() => setImportStatus('waiting')}
+                className={`rounded-md px-2 py-1 text-[11px] font-bold transition ${
+                  importStatus === 'waiting'
+                    ? 'bg-amber-500 text-white'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                お品書き待ち（告知画像）
+              </button>
+            </div>
             <button
               type="button"
               disabled={selectedRows.length === 0 || saving || fetching}
