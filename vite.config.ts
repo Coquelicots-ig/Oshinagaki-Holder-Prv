@@ -12,8 +12,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'お品書きクイック - 即売会・コミケ巡回管理',
-        short_name: 'お品書き',
+        name: 'お品書きホルダー - 即売会・コミケ巡回管理',
+        short_name: 'お品書きホルダー',
         description: 'コミケ・COMITIA等の即売会のお品書きへ最短1タップでアクセスできるローカルPWA',
         theme_color: '#0f172a',
         background_color: '#f8fafc',
