@@ -106,6 +106,7 @@ export function App() {
       if (filter.collected === 'uncollected' && c.collected) return false;
       if (filter.collected === 'collected' && !c.collected) return false;
       if (filter.priority !== 'all' && c.priority !== filter.priority) return false;
+      if (filter.mailOrder === 'yes' && !c.hasMailOrder) return false;
       if (filter.assignee !== 'all' && c.assigneeType !== filter.assignee) return false;
 
       if (filter.oshinagaki !== 'all') {

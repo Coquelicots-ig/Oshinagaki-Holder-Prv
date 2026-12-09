@@ -16,6 +16,7 @@ export function FilterBar({ filter, days, areas, onChange, totalFiltered }: Filt
     filter.oshinagaki !== 'all' ||
     filter.collected !== 'all' ||
     filter.priority !== 'all' ||
+    filter.mailOrder !== 'all' ||
     filter.assignee !== 'all' ||
     filter.query.trim() !== '';
 
@@ -187,6 +188,23 @@ export function FilterBar({ filter, days, areas, onChange, totalFiltered }: Filt
             )}
           >
             優先:高
+          </button>
+
+          {/* Mail order */}
+          <button
+            type="button"
+            onClick={() =>
+              onChange({
+                ...filter,
+                mailOrder: filter.mailOrder === 'yes' ? 'all' : 'yes',
+              })
+            }
+            className={chipClass(
+              filter.mailOrder === 'yes',
+              'bg-teal-600 text-white border-teal-600'
+            )}
+          >
+            通販あり
           </button>
 
           {/* Assignee errand */}

@@ -1,4 +1,4 @@
-import { Check, Clock, ExternalLink, Images, ShoppingBag } from 'lucide-react';
+import { Check, Clock, ExternalLink, Images, Package, ShoppingBag } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db';
 import type { CircleRecord } from '../types';
@@ -103,6 +103,12 @@ export function CircleCard({
           {isNoMenu && (
             <span className="rounded-md bg-slate-700/90 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-xs">
               出さない
+            </span>
+          )}
+          {circle.hasMailOrder && (
+            <span className="flex items-center gap-0.5 rounded-md bg-teal-500/95 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-xs">
+              <Package className="h-2.5 w-2.5" />
+              通販あり
             </span>
           )}
           {circle.assigneeType === 'errand' && (
@@ -217,6 +223,12 @@ export function CircleCard({
               {isWaiting && <Clock className="h-2.5 w-2.5" />}
               {isWaiting ? 'お品書き待ち' : '出さない'}
             </span>
+            {circle.hasMailOrder && (
+              <span className="inline-flex items-center gap-0.5 rounded bg-teal-100 px-1.5 py-0.5 text-[10px] font-bold text-teal-800">
+                <Package className="h-2.5 w-2.5" />
+                通販あり
+              </span>
+            )}
             {circle.assigneeType === 'errand' && (
               <span className="inline-flex items-center gap-0.5 rounded bg-violet-100 px-1.5 py-0.5 text-[10px] font-bold text-violet-800">
                 <ShoppingBag className="h-2.5 w-2.5" />
